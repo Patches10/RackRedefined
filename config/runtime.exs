@@ -14,7 +14,7 @@ import Config
 #
 #     PHX_SERVER=true bin/rack_designs start
 #
-# Alternatively, you can use `mix phx.gen.release` to generate a `bin/server`
+# Alternatively, use `mix phx.gen.release` to generate a `bin/server`
 # script that automatically sets the env var above.
 if System.get_env("PHX_SERVER") do
   config :rack_designs, RackDesignsWeb.Endpoint, server: true
@@ -78,9 +78,9 @@ if config_env() == :prod do
   end
 
   # The secret key base is used to sign/encrypt cookies and other secrets.
-  # A default value is used in config/dev.exs and config/test.exs but you
-  # want to use a different value for prod and you most likely don't want
-  # to check this value into version control, so we use an environment
+  # A default value is used in config/dev.exs and config/test.exs but
+  # a different value for prod and most likely don't want
+  # to check this value into version control, so use an environment
   # variable instead.
   secret_key_base =
     System.get_env("SECRET_KEY_BASE") ||
@@ -128,7 +128,7 @@ if config_env() == :prod do
   # "priv/ssl/server.key". For all supported SSL configuration
   # options, see https://plug.hexdocs.pm/Plug.SSL.html#configure/1
   #
-  # We also recommend setting `force_ssl` in your config/prod.exs,
+  # recommended setting `force_ssl` in your config/prod.exs,
   # ensuring no data is ever sent via http, always redirecting to https:
   #
   #     config :rack_designs, RackDesignsWeb.Endpoint,
@@ -138,7 +138,7 @@ if config_env() == :prod do
 
   # ## Configuring the mailer
   #
-  # In production you need to configure the mailer to use a different adapter.
+  # In production, configure the mailer to use a different adapter.
   # Here is an example configuration for Mailgun:
   #
   #     config :rack_designs, RackDesigns.Mailer,
@@ -149,8 +149,5 @@ if config_env() == :prod do
   # Most non-SMTP adapters require an API client. Swoosh supports Req, Hackney,
   # and Finch out-of-the-box. This configuration is typically done at
   # compile-time in your config/prod.exs:
-  #
-  #     config :swoosh, :api_client, Swoosh.ApiClient.Req
-  #
-  # See https://swoosh.hexdocs.pm/Swoosh.html#module-installation for details.
+
 end
