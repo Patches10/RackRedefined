@@ -1,0 +1,52 @@
+# Fly.io settings for the online demo. The deploy script fills in `app` and
+# `primary_region` the first time you run it.
+# Reference: https://fly.io/docs/reference/configuration/
+
+app = 'rackredefined'
+primary_region = 'ord'
+kill_signal = 'SIGTERM'
+
+[build]
+  # Uses the Dockerfile in this folder
+
+[deploy]
+  # Runs on a temporary machine before each new version goes live:
+  # database migrations, then adds the demo data if it's missing.
+  release_command = '/app/bin/migrate_and_seed'
+
+[env]
+  PHX_HOST = 'rackredefined.fly.dev'
+  PORT = '8080'
+  # Fly's private network (where the database lives) is IPv6
+  ECTO_IPV6 = 'true'
+  ERL_AFLAGS = '-proto_dist inet6_tcp'
+  # Dev-plan Postgres allows 20 connections; leave room for release commands
+  POOL_SIZE = '5'
+  UPLOADS_DIR = '/data/uploads'
+  # Reset demo data when the app wakes up and the last reset is over a day old
+  DEMO_RESET_HOURS = '24'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Sleep when nobody is using it (you only pay while it runs); wakes on the
+  # next visit in a few seconds.
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+  [http_service.concurrency]
+    type = 'connections'
+    hard_limit = 1000
+    soft_limit = 1000
+
+# Keeps uploaded build-instruction images across restarts
+[mounts]
+  source = 'rack_uploads'
+  destination = '/data'
+
+[[vm]]
+  memory = '512mb'
+  cpu_kind = 'shared'
+  cpus = 1

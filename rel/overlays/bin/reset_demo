@@ -1,0 +1,6 @@
+#!/bin/sh
+# Wipes all data and re-seeds the demo project.
+#   fly ssh console -C /app/bin/reset_demo
+set -eu
+cd -P -- "$(dirname -- "$0")"
+exec ./rack_designs eval RackDesigns.Release.reset_demo

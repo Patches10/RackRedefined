@@ -1,0 +1,16 @@
+# Keep the Docker build context small and free of local build output.
+.dockerignore
+.git
+/_build/
+/deps/
+/cover/
+/doc/
+/tmp/
+/priv/static/assets/
+/priv/static/cache_manifest.json
+/priv/uploads/
+/assets/node_modules/
+erl_crash.dump
+*.ez
+fly.toml
+deploy/

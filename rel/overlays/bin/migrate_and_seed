@@ -1,0 +1,5 @@
+#!/bin/sh
+# Fly's release command: runs before each deploy goes live.
+set -eu
+cd -P -- "$(dirname -- "$0")"
+exec ./rack_designs eval RackDesigns.Release.migrate_and_seed
