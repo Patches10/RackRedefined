@@ -120,7 +120,7 @@ if config_env() == :prod do
   #
   # The `cipher_suite` is set to `:strong` to support only the
   # latest and more secure SSL ciphers. This means old browsers
-  # and clients may not be supported. You can set it to
+  # and clients may not be supported. Set it to
   # `:compatible` for wider support.
   #
   # `:keyfile` and `:certfile` expect an absolute path to the key
@@ -128,7 +128,7 @@ if config_env() == :prod do
   # "priv/ssl/server.key". For all supported SSL configuration
   # options, see https://plug.hexdocs.pm/Plug.SSL.html#configure/1
   #
-  # recommended setting `force_ssl` in your config/prod.exs,
+  # recommended setting `force_ssl` in config/prod.exs,
   # ensuring no data is ever sent via http, always redirecting to https:
   #
   #     config :rack_designs, RackDesignsWeb.Endpoint,
